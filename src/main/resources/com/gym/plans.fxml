@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gym.controller.PlanController"
+      spacing="16" style="-fx-padding: 0;">
+
+    <Label text="📋  Membership Plans" styleClass="page-title"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Plans Table -->
+        <VBox HBox.hgrow="ALWAYS" spacing="10">
+            <HBox spacing="10">
+                <Button text="➕  Add Plan"      styleClass="btn-primary"   onAction="#handleAdd"/>
+                <Button text="✏️  Edit Selected" styleClass="btn-secondary" onAction="#handleEdit"/>
+                <Button text="🗑️  Delete"        styleClass="btn-danger"    onAction="#handleDelete"/>
+            </HBox>
+            <TableView fx:id="tblPlans" VBox.vgrow="ALWAYS" style="-fx-pref-height: 520px;">
+                <columns>
+                    <TableColumn fx:id="colId"       text="ID"          prefWidth="50"/>
+                    <TableColumn fx:id="colName"     text="Plan Name"   prefWidth="200"/>
+                    <TableColumn fx:id="colDuration" text="Duration"    prefWidth="120"/>
+                    <TableColumn fx:id="colPrice"    text="Price (₹)"   prefWidth="120"/>
+                    <TableColumn fx:id="colDesc"     text="Description" prefWidth="280"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Form Panel -->
+        <VBox styleClass="form-panel" prefWidth="270" spacing="10">
+            <Label fx:id="lblFormTitle" text="Add Plan" styleClass="form-title"/>
+
+            <Label text="Plan Name *" styleClass="form-label"/>
+            <TextField fx:id="txtName" promptText="Plan name" styleClass="input-field"/>
+
+            <Label text="Duration (Months) *" styleClass="form-label"/>
+            <TextField fx:id="txtDuration" promptText="e.g. 1, 3, 12" styleClass="input-field"/>
+
+            <Label text="Price (₹) *" styleClass="form-label"/>
+            <TextField fx:id="txtPrice" promptText="e.g. 999.00" styleClass="input-field"/>
+
+            <Label text="Description" styleClass="form-label"/>
+            <TextArea fx:id="txtDesc" promptText="Brief description..."
+                      style="-fx-background-color: #0f0f1a; -fx-text-fill: #ffffff;
+                             -fx-border-color: #2d3748; -fx-border-radius: 7;
+                             -fx-background-radius: 7; -fx-pref-width: 235px;
+                             -fx-pref-height: 80px; -fx-font-size: 13px;"/>
+
+            <Region prefHeight="5"/>
+            <HBox spacing="10">
+                <Button text="💾  Save"  styleClass="btn-primary"   onAction="#handleSave"/>
+                <Button text="✖  Clear" styleClass="btn-secondary" onAction="#handleClear"/>
+            </HBox>
+            <Label fx:id="lblMsg" text="" style="-fx-text-fill: #68d391; -fx-font-size: 12px;" wrapText="true"/>
+        </VBox>
+
+    </HBox>
+</VBox>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gym.controller.AttendanceController"
+      spacing="16" style="-fx-padding: 0;">
+
+    <Label text="✅  Attendance" styleClass="page-title"/>
+
+    <!-- Top Controls -->
+    <HBox spacing="14" alignment="CENTER_LEFT">
+        <VBox styleClass="stat-card" prefWidth="180" spacing="4">
+            <Label text="Today's Check-ins" styleClass="stat-label"/>
+            <Label fx:id="lblTodayCount" text="0" styleClass="stat-value"
+                   style="-fx-text-fill: #68d391;"/>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS"/>
+
+        <Label text="Filter by Date:" style="-fx-text-fill: #a0aec0;"/>
+        <DatePicker fx:id="dpFilter" styleClass="combo-field" style="-fx-pref-width: 170px;"/>
+        <Button text="Filter" styleClass="btn-secondary" onAction="#handleFilter"/>
+        <Button text="Show All" styleClass="btn-icon" onAction="#loadAll"/>
+    </HBox>
+
+    <!-- Mark Attendance Panel -->
+    <VBox styleClass="form-panel" spacing="12">
+        <Label text="Mark Attendance" styleClass="form-title"/>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Select Member:" style="-fx-text-fill: #a0aec0; -fx-font-size: 13px;"/>
+            <ComboBox fx:id="cmbMember" styleClass="combo-field" style="-fx-pref-width: 250px;"
+                      promptText="Choose member..."/>
+            <Button text="✅  Check-In" styleClass="btn-primary" onAction="#handleMarkAttendance"/>
+            <Button text="🚪 Check-Out" styleClass="btn-secondary" style="-fx-text-fill: #e53e3e;" onAction="#handleCheckOut"/>
+            <Label fx:id="lblAttMsg" text="" style="-fx-text-fill: #68d391; -fx-font-size: 12px;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Attendance Log Table -->
+    <TableView fx:id="tblAttendance" VBox.vgrow="ALWAYS" style="-fx-pref-height: 380px;">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"         prefWidth="55"/>
+            <TableColumn fx:id="colMember"   text="Member"     prefWidth="220"/>
+            <TableColumn fx:id="colDate"     text="Date"       prefWidth="130"/>
+            <TableColumn fx:id="colTime"     text="Check In"   prefWidth="110"/>
+            <TableColumn fx:id="colCheckOut" text="Check Out"  prefWidth="110"/>
+        </columns>
+    </TableView>
+
+</VBox>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gym.controller.TrainerController"
+      spacing="16" style="-fx-padding: 0;">
+
+    <Label text="🏋  Trainers" styleClass="page-title"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Trainers Table -->
+        <VBox HBox.hgrow="ALWAYS" spacing="10">
+            <HBox spacing="10">
+                <Button text="➕  Add Trainer"   styleClass="btn-primary"   onAction="#handleAdd"/>
+                <Button text="✏️  Edit Selected" styleClass="btn-secondary" onAction="#handleEdit"/>
+                <Button text="🗑️  Delete"        styleClass="btn-danger"    onAction="#handleDelete"/>
+            </HBox>
+            <TableView fx:id="tblTrainers" VBox.vgrow="ALWAYS" style="-fx-pref-height: 520px;">
+                <columns>
+                    <TableColumn fx:id="colId"   text="ID"             prefWidth="50"/>
+                    <TableColumn fx:id="colName" text="Name"           prefWidth="160"/>
+                    <TableColumn fx:id="colSpec" text="Specialization" prefWidth="180"/>
+                    <TableColumn fx:id="colPhone" text="Phone"         prefWidth="130"/>
+                    <TableColumn fx:id="colEmail" text="Email"         prefWidth="180"/>
+                    <TableColumn fx:id="colSalary" text="Salary (₹)"  prefWidth="110"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Form Panel -->
+        <VBox styleClass="form-panel" prefWidth="270" spacing="10">
+            <Label fx:id="lblFormTitle" text="Add Trainer" styleClass="form-title"/>
+
+            <Label text="Full Name *" styleClass="form-label"/>
+            <TextField fx:id="txtName" promptText="Full name" styleClass="input-field"/>
+
+            <Label text="Email" styleClass="form-label"/>
+            <TextField fx:id="txtEmail" promptText="Email address" styleClass="input-field"/>
+
+            <Label text="Phone" styleClass="form-label"/>
+            <TextField fx:id="txtPhone" promptText="Phone number" styleClass="input-field"/>
+
+            <Label text="Specialization" styleClass="form-label"/>
+            <TextField fx:id="txtSpec" promptText="e.g. Weight Training" styleClass="input-field"/>
+
+            <Label text="Salary (₹)" styleClass="form-label"/>
+            <TextField fx:id="txtSalary" promptText="Monthly salary" styleClass="input-field"/>
+
+            <Region prefHeight="5"/>
+            <HBox spacing="10">
+                <Button text="💾  Save"  styleClass="btn-primary"   onAction="#handleSave"/>
+                <Button text="✖  Clear" styleClass="btn-secondary" onAction="#handleClear"/>
+            </HBox>
+            <Label fx:id="lblMsg" text="" style="-fx-text-fill: #68d391; -fx-font-size: 12px;" wrapText="true"/>
+        </VBox>
+
+    </HBox>
+</VBox>

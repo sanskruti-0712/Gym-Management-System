@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gym.controller.DashboardController"
+      spacing="20" style="-fx-padding: 0;">
+
+    <Label text="📊  Dashboard" styleClass="page-title"/>
+
+    <!-- Stat Cards Row -->
+    <HBox spacing="15">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Members" styleClass="stat-label"/>
+            <Label fx:id="lblTotalMembers" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Active Members" styleClass="stat-label"/>
+            <Label fx:id="lblActiveMembers" text="0" styleClass="stat-value"
+                   style="-fx-text-fill: #68d391;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Trainers" styleClass="stat-label"/>
+            <Label fx:id="lblTotalTrainers" text="0" styleClass="stat-value"
+                   style="-fx-text-fill: #63b3ed;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Today's Check-Ins" styleClass="stat-label"/>
+            <Label fx:id="lblTodayAttendance" text="0" styleClass="stat-value"
+                   style="-fx-text-fill: #f6ad55;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Revenue + Plans Row -->
+    <HBox spacing="15">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Revenue" styleClass="stat-label"/>
+            <Label fx:id="lblRevenue" text="₹0.00"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #e94560;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Available Plans" styleClass="stat-label"/>
+            <Label fx:id="lblTotalPlans" text="0"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #b794f4;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Recent Members Table -->
+    <VBox styleClass="form-panel" VBox.vgrow="ALWAYS" spacing="10">
+        <Label text="Recent Members" styleClass="form-title"/>
+        <TableView fx:id="recentTable" VBox.vgrow="ALWAYS" style="-fx-pref-height: 280px;">
+            <columns>
+                <TableColumn fx:id="colId"       text="ID"        prefWidth="55"/>
+                <TableColumn fx:id="colName"     text="Name"      prefWidth="200"/>
+                <TableColumn fx:id="colPhone"    text="Phone"     prefWidth="140"/>
+                <TableColumn fx:id="colJoinDate" text="Join Date" prefWidth="130"/>
+                <TableColumn fx:id="colStatus"   text="Status"    prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+</VBox>

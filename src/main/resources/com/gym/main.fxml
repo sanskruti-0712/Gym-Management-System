@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gym.controller.MainController"
+            prefWidth="1150" prefHeight="720"
+            styleClass="root">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220">
+
+            <!-- Logo / Header -->
+            <VBox styleClass="sidebar-header" prefWidth="220" spacing="3">
+                <Label text="💪 GymPro" styleClass="sidebar-title"/>
+                <Label text="Management System" styleClass="sidebar-subtitle"/>
+            </VBox>
+
+            <!-- Navigation Buttons -->
+            <Button fx:id="btnDashboard"  text="🏠   Dashboard"  styleClass="nav-button" onAction="#navDashboard"/>
+            <Button fx:id="btnMembers"    text="👥   Members"    styleClass="nav-button" onAction="#navMembers"/>
+            <Button fx:id="btnTrainers"   text="🏋   Trainers"   styleClass="nav-button" onAction="#navTrainers"/>
+            <Button fx:id="btnPlans"      text="📋   Plans"      styleClass="nav-button" onAction="#navPlans"/>
+            <Button fx:id="btnAttendance" text="✅   Attendance" styleClass="nav-button" onAction="#navAttendance"/>
+            <Button fx:id="btnPayments"   text="💰   Payments"   styleClass="nav-button" onAction="#navPayments"/>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Footer / Logout -->
+            <VBox style="-fx-padding: 14 15 14 20; -fx-border-color: #0f3460; -fx-border-width: 1 0 0 0;" spacing="8">
+                <Label text="🔐 Admin" style="-fx-text-fill: #718096; -fx-font-size: 12px;"/>
+                <Button text="🚪  Logout" styleClass="btn-danger"
+                        onAction="#handleLogout" style="-fx-pref-width: 185px;"/>
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ═══ CONTENT AREA ═══ -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: #0f0f1a; -fx-border-color: transparent;">
+            <StackPane fx:id="contentArea" styleClass="content-area"
+                       style="-fx-min-height: 680px;"/>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

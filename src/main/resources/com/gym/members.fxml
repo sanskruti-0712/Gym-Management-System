@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gym.controller.MemberController"
+      spacing="16" style="-fx-padding: 0;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="14">
+        <Label text="👥  Members" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtSearch" promptText="🔍  Search by name / phone..." styleClass="search-field"/>
+        <Button text="Search" styleClass="btn-secondary" onAction="#handleSearch"/>
+        <Button text="Show All" styleClass="btn-icon" onAction="#loadAll"/>
+    </HBox>
+
+    <!-- Main Content: Table + Form -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Members Table -->
+        <VBox HBox.hgrow="ALWAYS" spacing="10" VBox.vgrow="ALWAYS">
+            <HBox spacing="10">
+                <Button text="➕  Add New" styleClass="btn-primary" onAction="#handleAdd"/>
+                <Button text="✏️  Edit Selected" styleClass="btn-secondary" onAction="#handleEdit"/>
+                <Button text="🗑️  Delete" styleClass="btn-danger" onAction="#handleDelete"/>
+            </HBox>
+            <TableView fx:id="tblMembers" VBox.vgrow="ALWAYS" style="-fx-pref-height: 500px;">
+                <columns>
+                    <TableColumn fx:id="colId"     text="ID"       prefWidth="48"/>
+                    <TableColumn fx:id="colName"   text="Name"     prefWidth="160"/>
+                    <TableColumn fx:id="colPhone"  text="Phone"    prefWidth="120"/>
+                    <TableColumn fx:id="colEmail"  text="Email"    prefWidth="180"/>
+                    <TableColumn fx:id="colGender" text="Gender"   prefWidth="80"/>
+                    <TableColumn fx:id="colJoin"   text="Joined"   prefWidth="110"/>
+                    <TableColumn fx:id="colStatus" text="Status"   prefWidth="90"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Form Panel -->
+        <VBox styleClass="form-panel" prefWidth="270" spacing="10">
+            <Label fx:id="lblFormTitle" text="Add Member" styleClass="form-title"/>
+
+            <Label text="Full Name *" styleClass="form-label"/>
+            <TextField fx:id="txtName" promptText="Full name" styleClass="input-field"/>
+
+            <Label text="Email" styleClass="form-label"/>
+            <TextField fx:id="txtEmail" promptText="Email address" styleClass="input-field"/>
+
+            <Label text="Phone *" styleClass="form-label"/>
+            <TextField fx:id="txtPhone" promptText="Phone number" styleClass="input-field"/>
+
+            <Label text="Address" styleClass="form-label"/>
+            <TextField fx:id="txtAddress" promptText="Address" styleClass="input-field"/>
+
+            <Label text="Date of Birth" styleClass="form-label"/>
+            <DatePicker fx:id="dpDob" styleClass="combo-field" style="-fx-pref-width: 235px;"/>
+
+            <Label text="Gender" styleClass="form-label"/>
+            <ComboBox fx:id="cmbGender" styleClass="combo-field"
+                      style="-fx-pref-width: 235px;"/>
+
+            <Label text="Status" styleClass="form-label"/>
+            <ComboBox fx:id="cmbStatus" styleClass="combo-field"
+                      style="-fx-pref-width: 235px;"/>
+
+            <Region prefHeight="5"/>
+
+            <HBox spacing="10">
+                <Button fx:id="btnSave" text="💾  Save" styleClass="btn-primary" onAction="#handleSave"/>
+                <Button text="✖  Clear" styleClass="btn-secondary" onAction="#handleClear"/>
+            </HBox>
+
+            <Label fx:id="lblMsg" text="" style="-fx-text-fill: #68d391; -fx-font-size: 12px;"
+                   wrapText="true"/>
+        </VBox>
+
+    </HBox>
+</VBox>

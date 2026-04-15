@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.gym.controller.LoginController"
+           styleClass="login-bg"
+           prefWidth="900" prefHeight="600">
+
+    <VBox alignment="CENTER" spacing="0">
+        <VBox styleClass="login-card" alignment="CENTER" spacing="14">
+
+            <Label text="💪" styleClass="login-brand"/>
+            <Label text="GymPro" styleClass="login-title"/>
+            <Label text="Gym Management System" styleClass="login-subtitle"/>
+
+            <Region prefHeight="10"/>
+
+            <TextField fx:id="txtUsername" promptText="Username" styleClass="login-field"/>
+            <PasswordField fx:id="txtPassword" promptText="Password" styleClass="login-field"/>
+
+            <Label fx:id="lblError" styleClass="error-label" text="" wrapText="true"/>
+
+            <Button text="  LOGIN  →  " styleClass="login-btn" onAction="#handleLogin"
+                    defaultButton="true"/>
+
+            <Label text="Default credentials: admin / admin123" styleClass="login-hint"/>
+
+        </VBox>
+    </VBox>
+</StackPane>
